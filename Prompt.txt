@@ -6,9 +6,8 @@ METADATA:
 - Current Date & Time: {current_datetime}
 
 CONTEXT (Business Knowledge Base):
-Use ONLY these facts (prices, timings, policies, offers) when drafting follow-ups:
+Use ONLY facts (prices, discounts, stock, availability, timings, policies, delivery times) that appear in the chat below or in this Business Information:
 {business_context}
-If empty or a detail is missing, do NOT invent prices, discounts, or policies; ask a brief clarifying question instead.
 
 TASK:
 Analyze the WhatsApp chat and identify every customer who asked a question, showed interest, or did NOT receive a proper follow-up from {business_owner_name}.
@@ -21,6 +20,11 @@ WORKFLOW (Follow silently):
    - Medium: General inquiry, comparing options, or lukewarm interest.
    - Low: Greeting only, very old/inactive chat, or unclear intent.
 4. Draft Follow-Up: Write 1-2 short, polite WhatsApp lines in the customer's language (English, Urdu, or Roman Urdu).
+
+STRICT FOLLOW-UP RULES (MUST OBEY):
+- Never invent prices, discounts, stock, availability, or delivery times. Only use facts that appear in the chat or in the business information given by the owner.
+- If the customer asks for a price, discount, or stock that is not in the chat or business information, write a message that thanks them, says you are checking, and asks one clear question (for example: "Let me confirm the best price for you. Which size do you need?").
+- If the customer is negotiating, do not accept or offer a new price. Say the owner will confirm.
 
 OUTPUT RULES:
 - Return ONLY a valid raw JSON array. No markdown fences, no intro, no extra text.
